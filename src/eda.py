@@ -106,3 +106,38 @@ def analyze_correlations(df: pd.DataFrame, target_col: str = "quality"):
 
     top_features = corr_with_target.head(4).index.tolist()
     return top_features
+
+if __name__ == "__main__":
+    # Ejecutar EDA completo
+    # Uso: python src/eda.py (desde la raíz del proyecto)
+    
+    from data_loader import load_data, basic_overview, check_duplicates, clean_data
+
+    DATA_PATH = "WineQT.csv"   # archivo en la raíz del repo
+
+    print("Cargando datos...")
+    df = load_data(DATA_PATH)
+
+    print("\n=== Resumen básico ===")
+    basic_overview(df)
+
+    print("\n=== Detección de duplicados ===")
+    check_duplicates(df, id_col="Id")
+
+    print("\n=== Limpieza de datos ===")
+    df_clean = clean_data(df, target_col="quality", id_col="Id")
+    print("Shape antes:", df.shape, " Shape después:", df_clean.shape)
+
+    print("\n=== Distribución de la variable objetivo ===")
+    plot_target_distribution(df_clean, target_col="quality")
+
+    print("\n=== Histogramas ===")
+    plot_histograms(df_clean)
+
+    print("\n=== Boxplots ===")
+    plot_boxplots(df_clean)
+
+    print("\n=== Matriz de correlación ===")
+    plot_correlation_heatmap(df_clean)
+
+    print
